@@ -1,0 +1,319 @@
+.map-container {
+  width: 1000px;
+  height: 1000px;
+  background-color: #242424; 
+  position: relative;
+  box-shadow: 0 0 150px rgba(0,0,0,0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #444;
+}
+
+.utility-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 0;
+}
+
+.road-vertical {
+  position: absolute;
+  left: 380px;
+  top: 0;
+  width: 240px;
+  height: 100%;
+  background: #2e2e2e;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.3);
+}
+
+.road-horizontal {
+  position: absolute;
+  top: 380px;
+  left: 0;
+  width: 100%;
+  height: 240px;
+  background: #2e2e2e;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.3);
+}
+
+.intersection {
+  position: absolute;
+  top: 380px;
+  left: 380px;
+  width: 240px;
+  height: 240px;
+  background-color: #2a2a2a;
+  z-index: 1;
+}
+
+/* Buildings Removed */
+
+/* Roundabout Styles */
+.roundabout-island {
+  position: absolute;
+  top: 440px;
+  left: 440px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 30% 30%, #3d4a3d, #1a2a1a);
+  border: 4px solid #4ade80;
+  border-radius: 50%;
+  z-index: 10;
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.3);
+}
+
+.roundabout-road {
+  position: absolute;
+  top: 320px;
+  left: 320px;
+  width: 360px;
+  height: 360px;
+  background: #2a2a2a;
+  border-radius: 50%;
+  z-index: 1;
+  border: 2px solid #555;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+}
+
+.slip-lane {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: #2e2e2e;
+  z-index: 1;
+  border: 2px solid #444;
+}
+
+.slip-lane.tl { top: 260px; left: 260px; border-radius: 0 0 120px 0; }
+.slip-lane.tr { top: 260px; left: 620px; border-radius: 0 0 0 120px; }
+.slip-lane.bl { top: 620px; left: 260px; border-radius: 0 120px 0 0; }
+.slip-lane.br { top: 620px; left: 620px; border-radius: 120px 0 0 0; }
+
+.sidewalk {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #777;
+  z-index: 5;
+  border: 1px solid #555;
+  border-radius: 8px; 
+}
+
+/* Exact Lane Dividers */
+.lane-divider-v {
+  position: absolute;
+  width: 2px;
+  z-index: 2;
+}
+.solid-short {
+  background: #fff;
+}
+.dashed-long {
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 20px, rgba(255,255,255,0.6) 20px, rgba(255,255,255,0.6) 40px);
+}
+
+.lane-divider-h {
+  position: absolute;
+  height: 2px;
+  z-index: 2;
+}
+.solid-short-h {
+  background: #fff;
+}
+.dashed-long-h {
+  background: repeating-linear-gradient(to right, transparent 0, transparent 20px, rgba(255,255,255,0.6) 20px, rgba(255,255,255,0.6) 40px);
+}
+
+/* Stop Lines */
+.stop-line-h {
+  position: absolute;
+  height: 6px;
+  background: #fff;
+  z-index: 3;
+}
+.stop-line-v {
+  position: absolute;
+  width: 6px;
+  background: #fff;
+  z-index: 3;
+}
+
+/* Base Center Lines */
+.center-line-v {
+  position: absolute;
+  width: 4px;
+  background: #fff;
+  z-index: 2;
+}
+.center-line-h {
+  position: absolute;
+  height: 4px;
+  background: #fff;
+  z-index: 2;
+}
+
+/* Arrows */
+.lane-arrow {
+  position: absolute;
+  font-size: 2rem;
+  font-weight: bold;
+  z-index: 4;
+  transform-origin: center;
+}
+.left-arrow { color: #22c55e; }
+.straight-arrow { color: #facc15; }
+.right-arrow { color: #22c55e; }
+
+/* Zebra Crosswalks */
+.zebra {
+  position: absolute;
+  background: repeating-linear-gradient(90deg, #ddd 0, #ddd 20px, transparent 20px, transparent 40px);
+  z-index: 3;
+}
+.zebra.v { width: 240px; height: 45px; }
+.zebra.h { height: 240px; width: 45px; background: repeating-linear-gradient(0deg, #ddd 0, #ddd 20px, transparent 20px, transparent 40px); }
+
+.zebra.north { top: 335px; left: 380px; }
+.zebra.south { top: 620px; left: 380px; }
+.zebra.east  { top: 380px; left: 620px; }
+.zebra.west  { top: 380px; left: 335px; }
+
+
+.vehicle {
+  position: absolute;
+  width: 24px;
+  height: 42px;
+  border-radius: 4px;
+  z-index: 10;
+  transition: all 0.05s linear;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.vehicle.car {
+  background: linear-gradient(45deg, #0284c7 0%, #38bdf8 100%);
+}
+
+.vehicle.ambulance {
+  background: linear-gradient(45deg, #dc2626 0%, #ef4444 100%);
+  border: 2px solid white;
+  animation: siren 1s infinite alternate;
+}
+
+@keyframes siren {
+  from { box-shadow: 0 0 5px red; }
+  to { box-shadow: 0 0 20px red; }
+}
+
+/* Traffic Light & Timer */
+.traffic-light-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 30;
+  width: 32px;
+}
+
+.timer-display.small {
+  background: rgba(0,0,0,0.8);
+  color: #fbbf24;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.75rem;
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-bottom: 2px;
+  border: 1px solid #fbbf24;
+}
+
+.traffic-light {
+  width: 28px;
+  height: 28px;
+  background-color: #000;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  border: 1px solid #333;
+}
+
+.light-label {
+  font-size: 0.6rem;
+  color: #94a3b8;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* Positions for 3 lights per direction */
+/* We'll offset them slightly based on type */
+.tl-north { top: 280px; left: 540px; }
+.tl-south { top: 680px; left: 420px; }
+.tl-east  { top: 460px; left: 680px; transform: rotate(90deg); }
+.tl-west  { top: 520px; left: 280px; transform: rotate(-90deg); }
+
+.pedestrian {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+  transition: all 0.1s linear;
+}
+
+.pedestrian-body {
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: inherit;
+}
+
+@keyframes pulse-ped {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* In rotate contexts, margin needs adjustment */
+.tl-east.type-left { margin-top: -80px; margin-left: 0; }
+.tl-east.type-right { margin-top: 80px; margin-left: 0; }
+.tl-west.type-left { margin-top: 80px; margin-left: 0; }
+.tl-west.type-right { margin-top: -80px; margin-left: 0; }
+
+.light-bulb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #1a1a1a;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.arrow-overlay {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.state-red .arrow-overlay { color: rgba(255,255,255,0.4); text-shadow: none; }
+.state-yellow .arrow-overlay { color: white; text-shadow: 0 0 10px white; }
+.state-green .arrow-overlay { color: white; text-shadow: 0 0 15px white; }
+
+/* Type-specific glowing colors when active (optional enhancement) */
+.type-left.state-green .arrow-overlay { color: #4ade80; text-shadow: 0 0 15px #4ade80; }
+.type-straight.state-green .arrow-overlay { color: #fbbf24; text-shadow: 0 0 15px #fbbf24; }
+.type-right.state-green .arrow-overlay { color: #4ade80; text-shadow: 0 0 15px #4ade80; }
+
+.state-red .light-bulb.red { background-color: #ef4444; box-shadow: 0 0 20px #ef4444; }
+.state-yellow .light-bulb.yellow { background-color: #facc15; box-shadow: 0 0 20px #facc15; }
+.state-green .light-bulb.green { background-color: #22c55e; box-shadow: 0 0 20px #22c55e; }
